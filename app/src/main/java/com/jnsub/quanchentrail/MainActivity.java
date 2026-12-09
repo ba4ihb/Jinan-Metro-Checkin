@@ -22,6 +22,7 @@ import android.view.View;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.PickVisualMediaRequest;
 import androidx.activity.result.contract.ActivityResultContracts;
@@ -135,8 +136,47 @@ public class MainActivity extends AppCompatActivity
         }
         createNotificationChannel();
         setupNavigation();
+        // 手势返回和实体返回键都走这里。以前没有拦截，任何页面一划就直接退出；
+        // 现在按页面层级回退，只有停在打卡首页时再按一次才真正退出。
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                backOneLevel();
+            }
+        });
         handleIntent(getIntent());
         ensurePermissions();
+    }
+
+    private void backOneLevel() {
+        // 启动失败时展示的兜底页没有主界面容器，这种情况直接退出
+        if (findViewById(R.id.content_container) == null) {
+            finish();
+            return;
+        }
+        switch (currentMode) {
+            case -3: // 线路详情 -> 线路列表
+                showList(ListFragment.MODE_LINES);
+                break;
+            case -4: // 开发者测试 -> 关于页
+                showAbout();
+                break;
+            case -5: // 打卡图库 -> 记录页
+                showList(ListFragment.MODE_RECORDS);
+                break;
+            case -1: // 已经在打卡首页，再按一次才退出
+                finish();
+                break;
+            default: // 线路/成就/记录/关于等顶层页，先回打卡首页
+                BottomNavigationView nav = findViewById(R.id.bottom_nav);
+                if (nav != null) {
+                    // setSelectedItemId 会触发导航监听执行 showHome
+                    nav.setSelectedItemId(R.id.nav_home);
+                } else {
+                    showHome();
+                }
+                break;
+        }
     }
 
     private void showFallback(Throwable error) {
