@@ -217,7 +217,8 @@ public class MainActivity extends AppCompatActivity
         nav.setOnItemSelectedListener(item -> {
             int id = item.getItemId();
             if (id == R.id.nav_home) {
-                showHome();
+                // showHome 里同步选中态会再触发到这里，已经在首页就不再重复跑一遍
+                if (currentMode != -1) showHome();
             } else if (id == R.id.nav_lines) {
                 showList(ListFragment.MODE_LINES);
             } else if (id == R.id.nav_achievements) {
@@ -387,6 +388,11 @@ public class MainActivity extends AppCompatActivity
 
     private void showHome() {
         currentMode = -1;
+        // 从开发者页、通知等路径跳回来时，底部导航可能还停在原来的标签上，这里补一下选中态
+        BottomNavigationView nav = findViewById(R.id.bottom_nav);
+        if (nav != null && nav.getSelectedItemId() != R.id.nav_home) {
+            nav.setSelectedItemId(R.id.nav_home);
+        }
         if (homeFragment == null) homeFragment = HomeFragment.newInstance();
         getSupportFragmentManager().beginTransaction()
                 .replace(R.id.content_container, homeFragment, "home")
