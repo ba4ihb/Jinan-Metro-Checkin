@@ -130,6 +130,7 @@ public final class Adapters {
             h.itemView.setOnClickListener(v -> {
                 if (listener != null) listener.onAchievementClick(item);
             });
+            // 滚动时 ViewHolder 会被复用，颜色不重置的话未解锁的会显示成上一条的绿色，踩过坑
             if (item.unlocked()) {
                 h.state.setBackgroundTintList(android.content.res.ColorStateList.valueOf(
                         Color.parseColor("#10883A")));

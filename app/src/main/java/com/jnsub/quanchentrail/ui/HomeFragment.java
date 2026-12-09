@@ -238,6 +238,7 @@ public final class HomeFragment extends Fragment {
         showExtraCards(null);
     }
 
+    // 同时在好几站的范围内时，每站一张卡片。卡片样式跟主卡片保持一致，别搞得像两个软件。
     public void showExtraCards(java.util.List<JSONObject> extras) {
         if (!isAdded() || getView() == null || extraContainer == null) return;
         extraContainer.removeAllViews();

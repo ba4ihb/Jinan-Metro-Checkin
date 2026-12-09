@@ -722,7 +722,7 @@ public class MainActivity extends AppCompatActivity
                     : "打卡成功", Toast.LENGTH_LONG).show();
             lastNotifiedStation = station;
             refreshCurrentList();
-            // 重新按当前位置评估，保留仍在范围内的其他车站卡片，而不是全部清空
+            // 打完一个站别把其他卡片都收了，按当前位置重新算一遍，还在范围里的留着
             handleLocation(lastLocation);
         } else {
             if (homeFragment != null && homeFragment.isAdded() && homeFragment.getView() != null) {

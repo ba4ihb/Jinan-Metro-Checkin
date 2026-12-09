@@ -14,10 +14,12 @@ import java.util.List;
 import java.util.Map;
 
 /*
- * 本地的判定实现，对外返回六种 JSON 动作。
+ * 本地实现的判定逻辑，按规范里约定的协议返回 JSON。
+ * 对外就六种 action，见文档第 5 节。
  * 写成纯本地是为了不依赖网络，地铁站里信号差也能用。
  */
 public final class CheckinJudge {
+    // 默认 100 米，跟规范里写的保持一致，别单独改这个数
     public static final int CHECKIN_RADIUS_M = 100;
     private final AppDb db;
     private final android.content.SharedPreferences settings;

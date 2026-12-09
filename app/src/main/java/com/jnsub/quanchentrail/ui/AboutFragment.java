@@ -85,6 +85,7 @@ public final class AboutFragment extends Fragment {
         int radius = prefs.getInt(MainActivity.SETTING_RADIUS, 100);
         radiusSlider.setValue(radius);
         radiusValue.setText(radius + " m");
+        // 只在用户手动拖的时候存，程序自己 setValue 触发的不落盘
         radiusSlider.addOnChangeListener((slider, value, fromUser) -> {
             int selected = Math.round(value);
             radiusValue.setText(selected + " m");

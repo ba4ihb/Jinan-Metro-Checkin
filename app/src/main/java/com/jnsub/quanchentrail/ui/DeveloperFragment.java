@@ -30,6 +30,7 @@ public final class DeveloperFragment extends Fragment {
         return new DeveloperFragment();
     }
 
+    // TODO 模拟打卡后面如果要支持批量，这里得改成异步，现在同步跑会卡主线程
     @Override
     public void onAttach(@NonNull Context context) {
         super.onAttach(context);

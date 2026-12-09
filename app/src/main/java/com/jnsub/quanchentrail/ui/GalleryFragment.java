@@ -59,6 +59,7 @@ public final class GalleryFragment extends Fragment {
         });
         list = view.findViewById(R.id.gallery_list);
         empty = view.findViewById(R.id.gallery_empty);
+        // 图库两列排版，手机上看着刚好
         list.setLayoutManager(new GridLayoutManager(requireContext(), 2));
         refresh();
     }
@@ -70,6 +71,7 @@ public final class GalleryFragment extends Fragment {
         empty.setVisibility(items.isEmpty() ? View.VISIBLE : View.GONE);
     }
 
+    // 图片之前是直接从 URI 读的，后来复制到私有目录才稳定下来
     private final class GalleryAdapter extends RecyclerView.Adapter<GalleryAdapter.Holder> {
         private final List<GalleryItem> items;
         private final SimpleDateFormat format =

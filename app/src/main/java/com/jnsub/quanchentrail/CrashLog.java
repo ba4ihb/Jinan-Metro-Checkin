@@ -30,7 +30,7 @@ public final class CrashLog {
                 writer.write(stack.toString());
             }
         } catch (Throwable ignored) {
-            // Logging must never take down the app again.
+            // 记日志这件事本身不能再把 app 搞崩了，包一层 try 保险点。
         }
     }
 }

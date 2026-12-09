@@ -4,6 +4,8 @@ import com.jnsub.quanchentrail.core.Geo;
 
 import org.junit.Test;
 
+// 距离计算用的 Haversine，网上公式一堆，这里自己实现了一份顺手测一下
+
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 

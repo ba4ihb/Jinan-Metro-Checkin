@@ -379,7 +379,7 @@ public final class AppDb extends SQLiteOpenHelper {
                 });
             }
         } catch (Exception ignored) {
-            // Schedule details are optional; progress cards still render without them.
+            // 时刻表细节是可选的，没有的话进度卡片也能正常显示
         }
         return schedules;
     }
@@ -456,7 +456,7 @@ public final class AppDb extends SQLiteOpenHelper {
                 result.put(line, names);
             }
         } catch (Exception ignored) {
-            // Optional order asset; fallback keeps the page usable.
+            // 车站顺序文件可有可没有，读不到就按默认顺序来，页面不至于白屏
         }
         return result;
     }
@@ -531,8 +531,8 @@ public final class AppDb extends SQLiteOpenHelper {
                                 + "WHERE c.user_id=?",
                         new String[]{USER_ID});
             case "system_types":
-                // 只计入制式单一的打卡组：换乘站跨制式联动会把一次签到拆成多条不同制式的
-                // checkins，若不过滤会凭空解锁“全制式行者”这类需要真正乘坐过该制式的成就。
+                // 这里只统计单一制式的打卡组。换乘站联动会把一次签到拆成好几条不同制式的
+                // 记录，不滤掉的话，光在济南东站打个卡就以为把济阳线也坐过了，成就就白给了。
                 return count("SELECT COUNT(DISTINCT l.system_type) FROM checkins c "
                                 + "JOIN lines l ON c.line=l.line WHERE c.user_id=? "
                                 + "AND (SELECT COUNT(DISTINCT l2.system_type) FROM checkins c2 "

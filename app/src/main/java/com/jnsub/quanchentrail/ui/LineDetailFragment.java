@@ -107,6 +107,7 @@ public final class LineDetailFragment extends Fragment {
 
         RecyclerView list = view.findViewById(R.id.detail_station_list);
         list.setLayoutManager(new LinearLayoutManager(requireContext()));
+        // 站点顺序按官方首末站来，别按字母排，乘客对不上号
         list.setAdapter(new StationStatusAdapter(stations, db));
     }
 

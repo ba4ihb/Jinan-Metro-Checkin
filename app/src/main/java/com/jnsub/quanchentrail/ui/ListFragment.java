@@ -89,6 +89,7 @@ public final class ListFragment extends Fragment {
             title.setText("线路时刻");
             subtitle.setText("首末班车与完成进度，一眼掌握");
         }
+        // 列表高度固定，设一下省得每次刷新都重新测量
         list.setLayoutManager(new LinearLayoutManager(requireContext()));
         refresh();
     }
