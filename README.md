@@ -109,9 +109,16 @@
 
 ## 安装
 
-下载 [release/QuanchenTrail-v1.0.0-debug.apk](release/QuanchenTrail-v1.0.0-debug.apk)，在 Android 设备上安装即可。
+`release/` 目录提供两个安装包，功能相同，区别只在于开发者测试入口是否显示：
 
-> ⚠️ 当前为 Debug 构建，未签名，仅供体验。正式签名版本将在后续 Release 提供。
+| 安装包 | 构建类型 | 开发者测试入口 |
+|---|---|---|
+| [QuanchenTrail-v1.0.0-debug.apk](release/QuanchenTrail-v1.0.0-debug.apk) | Debug | **显示**（关于页底部红色"开发者测试"卡片） |
+| [QuanchenTrail-v1.0.0-release.apk](release/QuanchenTrail-v1.0.0-release.apk) | Release | **隐藏** |
+
+**开发者测试入口说明**：Debug 构建在"关于"页底部显示一张红色"开发者测试（仅 Debug）"卡片，点击可进入模拟定位、模拟打卡、测试通知等调试工具；Release 构建中该卡片由程序自动隐藏（代码用 `BuildConfig.DEBUG` 判断），界面上完全不出现。两个包的其他功能、打卡规则、成就判定完全一致。
+
+> ⚠️ Release 包目前使用调试证书签名，仅用于体验与验证，不可用于应用商店发布。Debug 包未签名，部分系统需手动允许安装。
 
 首次启动请授予**定位权限**与**通知权限**，否则无法正常打卡。
 
