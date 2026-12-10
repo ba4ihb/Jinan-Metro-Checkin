@@ -30,6 +30,7 @@
 - [关键设计](#%E5%85%B3%E9%94%AE%E8%AE%BE%E8%AE%A1)
 - [小米澎湃 OS / HyperOS 使用提示](#%E5%B0%8F%E7%B1%B3%E6%BE%8E%E6%B9%83-os--hyperos-%E4%BD%BF%E7%94%A8%E6%8F%90%E7%A4%BA)
 - [许可证](#%E8%AE%B8%E5%8F%AF%E8%AF%81)
+- [致谢](#%E8%87%B4%E8%B0%A2)
 
 ---
 
