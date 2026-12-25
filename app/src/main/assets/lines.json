@@ -34,13 +34,13 @@
     "system_type": "metro",
     "color": "#003087",
     "from": "龙洞",
-    "to": "机场南",
-    "target": 18,
+    "to": "遥墙机场",
+    "target": 19,
     "status": "active",
     "first_train": "06:00",
-    "last_train": "23:10",
-    "schedule_note": "22:01后往龙洞方向开行4列大站快车，仅停龙洞、奥体中心、八涧堡、丁家庄、安成街、济南东站、王舍人",
-    "schedule_display": "往机场南 06:00–22:06｜往滩头 06:00–22:39｜往龙洞 06:00–23:10（含大站快车）"
+    "last_train": "23:08",
+    "schedule_note": "22:00 后往龙洞方向开行 4 列大站快车，自遥墙机场站发车，仅停遥墙机场南、济南东站、王舍人、八涧堡、丁家庄、安成街、奥体中心、龙洞",
+    "schedule_display": "往遥墙机场 06:00–22:06｜往滩头 06:00–22:39｜往龙洞 06:00–23:08（含大站快车）"
   },
   {
     "line": "4",
@@ -57,7 +57,7 @@
     "schedule_display": "往彭家庄 06:00–22:30｜往第一医科大学 06:00–22:30"
   },
   {
-    "line": "6",
+    "line": "6东",
     "name": "6号线（东段）",
     "system_type": "metro",
     "color": "#41B6E6",
@@ -67,8 +67,22 @@
     "status": "active",
     "first_train": "06:00",
     "last_train": "22:30",
-    "schedule_note": "往山东大学方向部分车站末班至23:04",
+    "schedule_note": "往山东大学方向部分车站末班至 23:04",
     "schedule_display": "往梁王 06:00–22:30｜往山东大学 06:00–22:30"
+  },
+  {
+    "line": "6西",
+    "name": "6号线（西段）",
+    "system_type": "metro",
+    "color": "#41B6E6",
+    "from": "第一医科大学西门",
+    "to": "北坦",
+    "target": 12,
+    "status": "active",
+    "first_train": "06:00",
+    "last_train": "22:30",
+    "schedule_note": "首班车多点发车；往北坦方向部分车站末班至 22:54，往第一医科大学西门方向部分车站末班至 22:55",
+    "schedule_display": "往北坦 06:00–22:30｜往第一医科大学西门 06:00–22:30"
   },
   {
     "line": "8",
@@ -112,16 +126,6 @@
     "last_train": "22:00",
     "schedule_note": "首班车多点发车",
     "schedule_display": "内环 06:00–22:00｜外环 06:00–22:00"
-  },
-  {
-    "line": "6西段",
-    "name": "6号线（西段）",
-    "system_type": "metro",
-    "color": "#41B6E6",
-    "from": "—",
-    "to": "—",
-    "target": 0,
-    "status": "pending"
   },
   {
     "line": "7",

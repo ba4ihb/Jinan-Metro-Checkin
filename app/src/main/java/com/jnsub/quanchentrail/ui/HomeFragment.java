@@ -71,6 +71,8 @@ public final class HomeFragment extends Fragment {
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        TextView versionBadge = view.findViewById(R.id.home_version);
+        versionBadge.setText(com.jnsub.quanchentrail.BuildConfig.VERSION_NAME);
         statusTitle = view.findViewById(R.id.status_title);
         statusBody = view.findViewById(R.id.status_body);
         permissionButton = view.findViewById(R.id.btn_permission);

@@ -36,6 +36,14 @@ public final class LineProgress {
         this.serviceStatus = serviceStatus == null ? "" : serviceStatus;
     }
 
+    public String badge() {
+        // 6 号线分东、西两段存储，线路标识统一显示 6
+        if (line.length() > 1 && (line.endsWith("东") || line.endsWith("西"))) {
+            return line.substring(0, line.length() - 1);
+        }
+        return line;
+    }
+
     public int percent() {
         return target <= 0 ? 0 : Math.min(100, Math.round(current * 100f / target));
     }

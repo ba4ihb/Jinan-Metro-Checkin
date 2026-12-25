@@ -831,7 +831,8 @@
     "station_id": "S028",
     "name": "济南西站",
     "lines": [
-      "1"
+      "1",
+      "6"
     ],
     "lat": 36.6689963,
     "lng": 116.8885313,
@@ -941,7 +942,7 @@
   },
   {
     "station_id": "S018",
-    "name": "机场南",
+    "name": "遥墙机场南",
     "lines": [
       "3"
     ],
@@ -1044,7 +1045,8 @@
     "station_id": "S033",
     "name": "老屯",
     "lines": [
-      "2"
+      "2",
+      "6"
     ],
     "lat": 36.665112,
     "lng": 116.9465865,
@@ -1543,6 +1545,127 @@
     "lat": 37.0042092,
     "lng": 117.1695657,
     "system_type": "jiyang",
+    "operational_status": "active"
+  },
+  {
+    "station_id": "S140",
+    "name": "第一医科大学西门",
+    "lines": [
+      "6"
+    ],
+    "lat": 36.6784165,
+    "lng": 116.8543629,
+    "system_type": "metro",
+    "operational_status": "active"
+  },
+  {
+    "station_id": "S141",
+    "name": "孟王庄",
+    "lines": [
+      "6"
+    ],
+    "lat": 36.6715051,
+    "lng": 116.8621207,
+    "system_type": "metro",
+    "operational_status": "active"
+  },
+  {
+    "station_id": "S142",
+    "name": "医学中心",
+    "lines": [
+      "6"
+    ],
+    "lat": 36.663436,
+    "lng": 116.872536,
+    "system_type": "metro",
+    "operational_status": "active"
+  },
+  {
+    "station_id": "S143",
+    "name": "省会大剧院",
+    "lines": [
+      "6"
+    ],
+    "lat": 36.67099,
+    "lng": 116.9028,
+    "system_type": "metro",
+    "operational_status": "active"
+  },
+  {
+    "station_id": "S144",
+    "name": "中央公园",
+    "lines": [
+      "6"
+    ],
+    "lat": 36.6708,
+    "lng": 116.91079,
+    "system_type": "metro",
+    "operational_status": "active"
+  },
+  {
+    "station_id": "S145",
+    "name": "山东会展中心",
+    "lines": [
+      "6"
+    ],
+    "lat": 36.6689,
+    "lng": 116.92572,
+    "system_type": "metro",
+    "operational_status": "active"
+  },
+  {
+    "station_id": "S146",
+    "name": "西市场",
+    "lines": [
+      "6"
+    ],
+    "lat": 36.6606059,
+    "lng": 116.9655127,
+    "system_type": "metro",
+    "operational_status": "active"
+  },
+  {
+    "station_id": "S147",
+    "name": "经一纬六",
+    "lines": [
+      "6"
+    ],
+    "lat": 36.6648676,
+    "lng": 116.9775241,
+    "system_type": "metro",
+    "operational_status": "active"
+  },
+  {
+    "station_id": "S148",
+    "name": "济南站",
+    "lines": [
+      "6"
+    ],
+    "lat": 36.6680378,
+    "lng": 116.9889828,
+    "system_type": "metro",
+    "operational_status": "active"
+  },
+  {
+    "station_id": "S149",
+    "name": "北坦",
+    "lines": [
+      "6"
+    ],
+    "lat": 36.6745297,
+    "lng": 117.0019747,
+    "system_type": "metro",
+    "operational_status": "active"
+  },
+  {
+    "station_id": "S150",
+    "name": "遥墙机场",
+    "lines": [
+      "3"
+    ],
+    "lat": 36.8564949,
+    "lng": 117.2027088,
+    "system_type": "metro",
     "operational_status": "active"
   }
 ]

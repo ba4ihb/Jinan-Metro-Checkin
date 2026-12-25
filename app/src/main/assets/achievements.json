@@ -22,9 +22,9 @@
     "name": "智慧纵贯",
     "condition_type": "line",
     "line": "3",
-    "target": 18,
+    "target": 19,
     "target_station_set": [],
-    "description": "完成 3 号线全部 18 站打卡"
+    "description": "完成 3 号线全部 19 站打卡"
   },
   {
     "achievement_id": "line4_complete",
@@ -39,10 +39,19 @@
     "achievement_id": "line6e_complete",
     "name": "泉之东行",
     "condition_type": "line",
-    "line": "6",
+    "line": "6东",
     "target": 17,
     "target_station_set": [],
     "description": "完成 6 号线东段全部 17 站打卡"
+  },
+  {
+    "achievement_id": "line6w_complete",
+    "name": "泉之西行",
+    "condition_type": "line",
+    "line": "6西",
+    "target": 12,
+    "target_station_set": [],
+    "description": "完成 6 号线西段全部 12 站打卡"
   },
   {
     "achievement_id": "line8_complete",
@@ -80,7 +89,7 @@
       "济南西站",
       "济南站北",
       "济南东站",
-      "机场南",
+      "遥墙机场南",
       "济泺路",
       "山大南路东口"
     ],
@@ -148,7 +157,7 @@
     "achievement_id": "all_transfer_nodes",
     "name": "八方通衢",
     "condition_type": "station_set",
-    "target": 14,
+    "target": 16,
     "target_station_set": [
       "王府庄",
       "大杨",
@@ -163,9 +172,11 @@
       "唐冶",
       "历城二中唐冶校区",
       "春博路",
-      "山东职业学院"
+      "山东职业学院",
+      "济南西站",
+      "老屯"
     ],
-    "description": "打卡全部 14 个换乘站"
+    "description": "打卡全部 16 个换乘站"
   },
   {
     "achievement_id": "multi_system_explorer",

@@ -49,7 +49,7 @@ public final class Adapters {
         @Override
         public void onBindViewHolder(@NonNull Holder h, int position) {
             LineProgress item = items.get(position);
-            h.chip.setText(item.line);
+            h.chip.setText(item.badge());
             h.name.setText(item.name);
             h.route.setText(item.from + " ↔ " + item.to);
             String schedule = !item.scheduleDisplay.isEmpty()

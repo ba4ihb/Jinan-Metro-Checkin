@@ -76,7 +76,7 @@ public final class AboutFragment extends Fragment {
 
         version.setText(getString(R.string.version_format, BuildConfig.VERSION_NAME));
         build.setText(getString(R.string.build_format, BuildConfig.VERSION_CODE));
-        dataDate.setText(getString(R.string.data_date_format, "2026-11-06"));
+        dataDate.setText(getString(R.string.data_date_format, "2026-12-27"));
 
         SharedPreferences prefs = requireContext().getSharedPreferences(
                 MainActivity.SETTINGS_NAME, Context.MODE_PRIVATE);

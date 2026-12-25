@@ -258,8 +258,7 @@ public final class CheckinJudge {
         StringBuilder sb = new StringBuilder();
         for (int i = 0; i < lines.size(); i++) {
             if (i > 0) sb.append("、");
-            String line = lines.get(i);
-            sb.append(line.matches("\\d+") ? line + "号线" : line);
+            sb.append(db.lineName(lines.get(i)));
         }
         return sb.toString();
     }

@@ -20,7 +20,7 @@
     "category": "hub"
   },
   {
-    "station_name": "机场南",
+    "station_name": "遥墙机场南",
     "poi_name": "遥墙国际机场",
     "category": "hub"
   },
@@ -163,5 +163,65 @@
     "station_name": "山大龙山",
     "poi_name": "山大龙山",
     "category": "university"
+  },
+  {
+    "station_name": "遥墙机场",
+    "poi_name": "遥墙国际机场",
+    "category": "hub"
+  },
+  {
+    "station_name": "第一医科大学西门",
+    "poi_name": "山东第一医科大学",
+    "category": "university"
+  },
+  {
+    "station_name": "孟王庄",
+    "poi_name": "山东第一医科大学",
+    "category": "university"
+  },
+  {
+    "station_name": "孟王庄",
+    "poi_name": "广安门医院济南院区",
+    "category": "hospital"
+  },
+  {
+    "station_name": "医学中心",
+    "poi_name": "山东省质子中心",
+    "category": "hospital"
+  },
+  {
+    "station_name": "医学中心",
+    "poi_name": "树兰（济南）医院",
+    "category": "hospital"
+  },
+  {
+    "station_name": "省会大剧院",
+    "poi_name": "山东省会大剧院",
+    "category": "scenic"
+  },
+  {
+    "station_name": "中央公园",
+    "poi_name": "中央公园",
+    "category": "scenic"
+  },
+  {
+    "station_name": "山东会展中心",
+    "poi_name": "山东国际会展中心",
+    "category": "scenic"
+  },
+  {
+    "station_name": "经一纬六",
+    "poi_name": "济南市第二人民医院",
+    "category": "hospital"
+  },
+  {
+    "station_name": "济南站",
+    "poi_name": "济南站（火车站）",
+    "category": "hub"
+  },
+  {
+    "station_name": "北坦",
+    "poi_name": "大明湖",
+    "category": "scenic"
   }
 ]

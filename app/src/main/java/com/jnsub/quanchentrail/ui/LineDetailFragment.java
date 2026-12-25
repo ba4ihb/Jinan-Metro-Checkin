@@ -79,7 +79,7 @@ public final class LineDetailFragment extends Fragment {
         ProgressBar bar = view.findViewById(R.id.detail_progress_bar);
         TextView stationSummary = view.findViewById(R.id.detail_station_summary);
 
-        chip.setText(progress.line);
+        chip.setText(progress.badge());
         try {
             int color = Color.parseColor(progress.color);
             chip.setBackgroundTintList(android.content.res.ColorStateList.valueOf(color));

@@ -25,7 +25,7 @@ import java.util.Map;
 public final class AppDb extends SQLiteOpenHelper {
     public static final String USER_ID = "local_user";
     private static final String DB_NAME = "quanchen_trail.db";
-    private static final int DB_VERSION = 5;
+    private static final int DB_VERSION = 6;
     private final Context context;
 
     public AppDb(Context context) {
@@ -82,6 +82,16 @@ public final class AppDb extends SQLiteOpenHelper {
             db.execSQL("ALTER TABLE checkins_v5 RENAME TO checkins");
             db.execSQL("CREATE INDEX idx_checkins_group ON checkins(checkin_group)");
             db.execSQL("CREATE INDEX idx_checkins_station_time ON checkins(user_id,station_name,checked_in_at)");
+        }
+        if (oldVersion < 6) {
+            // 3 号线遥墙机场站、6 号线西段开通：重建站点知识库，已打卡记录保留并跟随站名更名
+            db.execSQL("UPDATE checkins SET station_name='遥墙机场南' WHERE station_name='机场南'");
+            db.execSQL("DELETE FROM lines");
+            db.execSQL("DELETE FROM stations");
+            db.execSQL("DELETE FROM transfers");
+            db.execSQL("DELETE FROM poi_mapping");
+            db.execSQL("DELETE FROM achievements");
+            seed(db);
         }
     }
 
@@ -316,15 +326,22 @@ public final class AppDb extends SQLiteOpenHelper {
     }
 
     public String lineColor(String line) {
-        return scalar("SELECT color FROM lines WHERE line=?", line, "#746C7D");
+        String color = scalar("SELECT color FROM lines WHERE line=?", line, null);
+        if (color == null) color = scalar("SELECT color FROM lines WHERE line LIKE ? ORDER BY sort_order LIMIT 1", line + "%", null);
+        return color == null ? "#746C7D" : color;
     }
 
     public String lineName(String line) {
-        return scalar("SELECT name FROM lines WHERE line=?", line, line);
+        String name = scalar("SELECT name FROM lines WHERE line=?", line, null);
+        if (name != null) return name;
+        // 6 号线分东、西两段存，打卡和站点标签里仍用线路标识 6
+        return line != null && line.matches("\\d+") ? line + "号线" : line;
     }
 
     public String lineStatus(String line) {
-        return scalar("SELECT status FROM lines WHERE line=?", line, "pending");
+        String status = scalar("SELECT status FROM lines WHERE line=?", line, null);
+        if (status == null) status = scalar("SELECT status FROM lines WHERE line LIKE ? ORDER BY sort_order LIMIT 1", line + "%", null);
+        return status == null ? "pending" : status;
     }
 
     private String scalar(String sql, String arg, String fallback) {
@@ -503,9 +520,14 @@ public final class AppDb extends SQLiteOpenHelper {
     private int calculateCurrent(String type, String line, String setJson) {
         SQLiteDatabase db = getReadableDatabase();
         switch (type) {
-            case "line":
-                return count("SELECT COUNT(DISTINCT station_name) FROM checkins WHERE user_id=? AND line=?",
-                        new String[]{USER_ID, line});
+            case "line": {
+                // 按线路站点逐个看是否打过卡，6 号线分东、西两段也不受影响
+                int checked = 0;
+                for (Station station : lineStations(line)) {
+                    if (isChecked(station.name)) checked++;
+                }
+                return checked;
+            }
             case "station_set": {
                 try {
                     JSONArray set = new JSONArray(setJson);
@@ -534,9 +556,9 @@ public final class AppDb extends SQLiteOpenHelper {
                 // 这里只统计单一制式的打卡组。换乘站联动会把一次签到拆成好几条不同制式的
                 // 记录，不滤掉的话，光在济南东站打个卡就以为把济阳线也坐过了，成就就白给了。
                 return count("SELECT COUNT(DISTINCT l.system_type) FROM checkins c "
-                                + "JOIN lines l ON c.line=l.line WHERE c.user_id=? "
+                                + "JOIN lines l ON (c.line=l.line OR l.line LIKE c.line || '%') WHERE c.user_id=? "
                                 + "AND (SELECT COUNT(DISTINCT l2.system_type) FROM checkins c2 "
-                                + "JOIN lines l2 ON c2.line=l2.line "
+                                + "JOIN lines l2 ON (c2.line=l2.line OR l2.line LIKE c2.line || '%') "
                                 + "WHERE c2.checkin_group=c.checkin_group)=1",
                         new String[]{USER_ID});
             case "photo_checkins":
@@ -660,7 +682,7 @@ public final class AppDb extends SQLiteOpenHelper {
         java.util.Map<String, CheckinDraft> drafts = new LinkedHashMap<>();
         try (Cursor c = getReadableDatabase().rawQuery(
                 "SELECT c.checkin_group,c.station_name,c.line,c.checked_in_at,c.photo_count,c.photo_uris_json,l.color "
-                        + "FROM checkins c LEFT JOIN lines l ON c.line=l.line "
+                        + "FROM checkins c LEFT JOIN lines l ON (c.line=l.line OR l.line LIKE c.line || '%') "
                         + "WHERE c.user_id=? ORDER BY c.checked_in_at DESC",
                 new String[]{USER_ID})) {
             while (c.moveToNext()) {
