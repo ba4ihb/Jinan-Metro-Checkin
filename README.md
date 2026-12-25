@@ -98,12 +98,12 @@
 | 多站同范围打卡 | 线路时刻表 |
 |:---:|:---:|
 | <img src="docs/screenshots/app-checkin-multicard.png" width="260" alt="多站打卡" /> | <img src="docs/screenshots/app-lines.png" width="260" alt="线路时刻表" /> |
-| 同时处于多个车站打卡半径内时，每站各出一张卡片 | 首末班车按方向分条显示，与官方时刻表一致 |
+| 同时处于多个车站打卡半径内时，每站各出一张卡片 | 6 号线分东、西段展示，首末班车按方向分条显示 |
 
 | 成就图鉴 | 关于与设置 |
 |:---:|:---:|
 | <img src="docs/screenshots/app-achievements.png" width="260" alt="成就图鉴" /> | <img src="docs/screenshots/app-about.png" width="260" alt="关于与设置" /> |
-| 线路进度、换乘枢纽、多制式通行等多维度成就 | 版本信息、权限状态、打卡半径调整、隐私说明 |
+| 线路进度、换乘枢纽、多制式通行等多维度成就 | 版本信息、数据时点、权限状态与打卡半径调整 |
 
 ---
 
@@ -113,8 +113,10 @@
 
 | 安装包 | 构建类型 | 开发者测试入口 |
 |---|---|---|
-| [QuanchenTrail-v1.0.0-debug.apk](release/QuanchenTrail-v1.0.0-debug.apk) | Debug | **显示**（关于页底部红色"开发者测试"卡片） |
-| [QuanchenTrail-v1.0.0-release.apk](release/QuanchenTrail-v1.0.0-release.apk) | Release | **隐藏** |
+| [QuanchenTrail-v1.1.0-debug.apk](release/QuanchenTrail-v1.1.0-debug.apk) | Debug | **显示**（关于页底部红色"开发者测试"卡片） |
+| [QuanchenTrail-v1.1.0-release.apk](release/QuanchenTrail-v1.1.0-release.apk) | Release | **隐藏** |
+
+历史版本安装包见 [Releases](../../releases) 页面（v1.0.0）。
 
 **开发者测试入口说明**：Debug 构建在"关于"页底部显示一张红色"开发者测试（仅 Debug）"卡片，点击可进入模拟定位、模拟打卡、测试通知等调试工具；Release 构建中该卡片由程序自动隐藏（代码用 `BuildConfig.DEBUG` 判断），界面上完全不出现。两个包的其他功能、打卡规则、成就判定完全一致。
 
@@ -151,9 +153,9 @@
 - `stations.json` / `lines.json` / `transfers.json` / `line_station_order.json`
 - `achievements.json` / `poi_mapping.json`
 
-首末班车数据按 **2026 年 8 月济南轨道交通运营线路时刻表** 校对，原图见 `docs/timetable-source/`，来源文章：<https://k.sina.com.cn/article_2287707595_885ba5cb02001k4hy.html>
+首末班车数据按 2026 年 8 月济南轨道交通运营线路时刻表校对，原图见 `docs/timetable-source/`，来源文章：<https://k.sina.com.cn/article_2287707595_885ba5cb02001k4hy.html>
 
-3 号线遥墙机场站（2026-12-26 开通）、6 号线西段（2026-12-27 开通）按开通公告补充，数据时点 2026-12-27。
+2026 年 12 月更新：3 号线遥墙机场站（12 月 26 日开通）、6 号线西段（12 月 27 日开通）按开通公告补充，数据时点 2026-12-27，来源文章：<https://dzrb.dzng.com/general/0/NEWS3918408HNEVCZIWCMNQC>
 
 | 线路 | 首班 | 末班 / 方向说明 |
 |---|---|---|
